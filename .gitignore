@@ -26,3 +26,5 @@ pnpm-debug.log*
 # non-pnpm lockfiles
 package-lock.json
 yarn.lock
+# wrangler local state
+.wrangler/
