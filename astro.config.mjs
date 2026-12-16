@@ -8,17 +8,6 @@ export default defineConfig({
   output: "server", // Enable SSR for middleware to work at runtime
   adapter: vercel(),
   integrations: [react()],
-  vite: {
-    ssr: {
-      noExternal: [
-        "three",
-        "@react-three/fiber",
-        "@react-three/postprocessing",
-        "postprocessing",
-        "troika-three-text",
-      ],
-    },
-  },
   experimental: {
     fonts: [
       {

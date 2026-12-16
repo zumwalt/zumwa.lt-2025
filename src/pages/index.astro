@@ -1,15 +1,51 @@
 ---
 import { Font } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import Dither from "../components/dither.astro";
 
-const title = "Casey Zumwalt";
-const description = "Product / Design / Engineering";
+interface Project {
+	name: string;
+	href: string;
+	note: string;
+}
+
+interface Role {
+	year: string;
+	title: string;
+	company: string;
+	href?: string;
+}
+
+const projects: Project[] = [
+	{ name: "Anvil", href: "https://madebyanvil.com", note: "Two-person web shop I run with Laura" },
+	{ name: "Laurelite", href: "https://laurelite.com", note: "Weekly email for Laurel and Jones County" },
+	{ name: "Hey Hattie", href: "https://heyhattiesburg.com", note: "Weekly email for Hattiesburg" },
+	{ name: "The Starkvillian", href: "https://starkvillian.com", note: "Weekly email for Starkville" },
+	{ name: "Momentary", href: "https://www.usemomentary.com", note: "Private iPhone journal, in TestFlight" },
+];
+
+const roles: Role[] = [
+	{ year: "2026", title: "Founding engineer", company: "Fixture" },
+	{ year: "2023", title: "Director of web engineering", company: "Elastic" },
+	{ year: "2019", title: "Senior product manager", company: "Elastic" },
+	{ year: "2017", title: "Principal product designer", company: "Elastic" },
+	{ year: "2015", title: "Product and design", company: "Swiftype" },
+	{ year: "2012", title: "An older website", company: "", href: "/2012" },
+	{ year: "2011", title: "Designer, creative director", company: "Simple Focus" },
+	{ year: "2009", title: "Lead designer, creative director", company: "Mabus Agency" },
+];
 ---
 
-<Layout title={title} description={description}>
+<Layout title="Casey Zumwalt" description="I design and build software in Laurel, Mississippi.">
 	<Fragment slot="head">
 		<Font cssVariable="--font-mono" preload />
+		<script is:inline>
+			// Keep the screen dark until the curved screen's first frame is ready,
+			// so the flat page never flashes. Show it anyway if that never happens.
+			if ("WebGLRenderingContext" in window) {
+				document.documentElement.classList.add("crt-pending");
+				setTimeout(() => document.documentElement.classList.remove("crt-pending"), 2500);
+			}
+		</script>
 		<script async src="https://plausible.io/js/pa-00Fm0Qb6_LpY62ceKuttX.js"></script>
 		<script>
 			window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
@@ -17,243 +53,907 @@ const description = "Product / Design / Engineering";
 		</script>
 	</Fragment>
 
-	<div class="container">
-		<div class="header">
-			<div class="who">
+	<div class="crt">
+		<div class="screen">
+			<header class="bar">
 				<h1>Casey Zumwalt</h1>
-				<span class="what">Product / Design / Engineering</span>
-			</div>
-			<span class="neat-unicode-characters">▛▞▞▞▟</span>
-			<nav class="where">
-				<ul role="navigation">
-					<li><a href="https://x.com/zumwalt">X</a></li>
-					<li><a href="https://www.linkedin.com/in/zumwalt/">LinkedIn</a></li>
-					<li><a href="https://github.com/zumwalt">GitHub</a></li>
-				</ul>
-			</nav>
+				<span id="age" class="dim"></span>
+			</header>
+
+			<main class="panes">
+				<div class="col">
+					<section class="pane about" data-pane="1" tabindex="-1">
+						<h2><span class="key">1</span> whoami</h2>
+						<p>I design and build software in Laurel, Mississippi.</p>
+					</section>
+
+					<section class="pane now" data-pane="2" tabindex="-1">
+						<h2><span class="key">2</span> now</h2>
+						<p>
+							Founding engineer at <a href="https://fixture.ai">Fixture</a>. We're building
+							an agentic CRM with a small team, and it feels like learning my job all over
+							again.
+						</p>
+					</section>
+
+					<section class="pane links" data-pane="5" tabindex="-1">
+						<h2><span class="key">5</span> links</h2>
+						<ul class="inline">
+							<li><a href="https://www.linkedin.com/in/zumwalt/">linkedin</a></li>
+							<li><a href="https://github.com/zumwalt">github</a></li>
+							<li><a href="https://x.com/zumwalt">x</a></li>
+						</ul>
+					</section>
+				</div>
+
+				<div class="col">
+					<section class="pane side" data-pane="3" tabindex="-1">
+						<h2><span class="key">3</span> side projects</h2>
+						<ul class="rows">
+							{projects.map((project) => (
+								<li>
+									<a href={project.href}>{project.name}</a>
+									<span class="dim">{project.note}</span>
+								</li>
+							))}
+						</ul>
+					</section>
+
+					<section class="pane history" data-pane="4" tabindex="-1">
+						<h2><span class="key">4</span> history</h2>
+						<ul class="rows">
+							{roles.map((role) => (
+								<li>
+									<span class="dim">{role.year}</span>
+									{role.href ? <a href={role.href}>{role.title}</a> : <span>{role.title}</span>}
+									<span class="dim">{role.company}</span>
+								</li>
+							))}
+						</ul>
+					</section>
+				</div>
+			</main>
+
+			<footer class="bar keys">
+				<span class="hint"><span class="key">1–5</span> pane</span>
+				<span class="hint"><span class="key">j/k</span> move</span>
+				<span class="hint"><span class="key">⏎</span> open</span>
+				<span id="now-watching" class="dim"></span>
+			</footer>
 		</div>
-		<div class="content">
-			<Dither />
-		</div>
-		<div class="footer">
-			<span id="age">0</span>
-			<span id="now-watching"></span>
-		</div>
+	</div>
+	<canvas class="tube" aria-hidden="true"></canvas>
+	<div class="glass" aria-hidden="true">
+		<div class="scanlines"></div>
+		<div class="roll"></div>
 	</div>
 </Layout>
 
 <script>
-	// Count current age with as many decimal places as needed,
-	// animating the change every tenth of a second
-	// Birth time: 6pm CT (Central Time) on Oct 17, 1984
-	// In October 1984, CT was CDT (UTC-5), so 6pm CDT = 11pm UTC
-	const birthDate = new Date("1984-10-17T23:00:00Z"); // 6pm CT = 11pm UTC
+	const birthDate = new Date("1984-10-17T23:00:00Z");
+	const ageElement = document.getElementById("age");
 
 	function updateAge() {
-		const currentDate = new Date();
-		const ageInMilliseconds = currentDate.getTime() - birthDate.getTime();
-		const ageInYears = ageInMilliseconds / (1000 * 60 * 60 * 24 * 365.25);
-		const ageString = ageInYears.toFixed(12);
-		const ageElement = document.getElementById("age");
-		if (ageElement) {
-			ageElement.innerHTML = ageString;
-		}
+		const years = (Date.now() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+		if (ageElement) ageElement.textContent = years.toFixed(9);
+		window.dispatchEvent(new Event("crt:age"));
 	}
 
-	// Update immediately and then every 100ms (tenth of a second)
 	updateAge();
 	setInterval(updateAge, 100);
 
-	// Fetch and display "now watching" data
 	async function fetchNowWatching() {
 		try {
 			const response = await fetch("https://api.casey.computer/v1/now-watching");
 			const data = await response.json();
-
-			if (data.ok && data.item) {
-				const watchingElement = document.getElementById("now-watching");
-				if (watchingElement) {
-					const { kind, title, year } = data.item;
-					const status = data.isWatching ? "Currently watching" : "Last watched";
-					watchingElement.textContent = `${status} ${title} (${year})`;
-				}
+			const element = document.getElementById("now-watching");
+			if (data.ok && data.item && element) {
+				const { title, year } = data.item;
+				const status = data.isWatching ? "watching" : "last watched";
+				element.textContent = `${status} ${title} (${year})`;
+				window.dispatchEvent(new Event("crt:repaint"));
 			}
 		} catch (error) {
 			console.error("Failed to fetch now watching data:", error);
 		}
 	}
 
-	// Fetch on page load
 	fetchNowWatching();
-</script>
 
+	// CRT: the HTML stays in place for links, keyboard use, and search engines,
+	// but is drawn invisibly. A 2D canvas paints the page's real layout into a
+	// texture, and a WebGL shader bends it on the graphics card. Scrolling and
+	// resizing only change numbers in the shader; the texture is repainted only
+	// when the page itself changes.
+	const crt = document.querySelector<HTMLElement>(".crt");
+	const screenElement = document.querySelector<HTMLElement>(".screen");
+	const tube = document.querySelector<HTMLCanvasElement>(".tube");
+	let curvature = 0.045;
 
-<style>
-	:root {
-		--font-size: 0.75rem;
+	// How far from screen offset (x, y) from the center the flat layout point
+	// drawn there lies. The bend grows with distance from the center the same
+	// way on both axes, so tall phone screens curve as evenly as wide ones.
+	// The shader below uses the same formula.
+	function bend(x: number, y: number, width: number, height: number) {
+		const r2 = (8 * (x * x + y * y)) / (width * width + height * height);
+		const f = curvature * r2;
+		return [x * f, y * f];
 	}
 
-	*,
-	*::before,
-	*::after {
-		box-sizing: border-box;
+	// Pointer events land on the flat layout, so find the layout point that's
+	// drawn under the pointer.
+	function flatPoint(event: MouseEvent) {
+		if (!crt) return [event.clientX, event.clientY];
+		const width = crt.clientWidth;
+		const height = crt.clientHeight;
+		const x = event.clientX - width / 2;
+		const y = event.clientY - height / 2;
+		const [dx, dy] = bend(x, y, width, height);
+		return [width / 2 + x + dx, height / 2 + y + dy];
+	}
+
+	function linkAt(event: MouseEvent) {
+		if (!crt?.classList.contains("curved")) return null;
+		const [x, y] = flatPoint(event);
+		return document.elementFromPoint(x, y)?.closest<HTMLAnchorElement>(".crt a") ?? null;
+	}
+
+	// The text position drawn under the pointer, for selecting with the mouse.
+	function caretAt(event: MouseEvent) {
+		const [x, y] = flatPoint(event);
+		let node: Node | undefined;
+		let offset = 0;
+		if (document.caretPositionFromPoint) {
+			const position = document.caretPositionFromPoint(x, y);
+			node = position?.offsetNode;
+			offset = position?.offset ?? 0;
+		} else {
+			const range = document.caretRangeFromPoint?.(x, y);
+			node = range?.startContainer;
+			offset = range?.startOffset ?? 0;
+		}
+		return node && screenElement?.contains(node) ? { node, offset } : null;
+	}
+
+	const vertexSource = `
+		attribute vec2 position;
+		varying vec2 uv;
+		void main() {
+			uv = vec2(position.x, -position.y) * 0.5 + 0.5;
+			gl_Position = vec4(position, 0.0, 1.0);
+		}
+	`;
+
+	const fragmentSource = `
+		precision highp float;
+		uniform sampler2D page;
+		uniform vec2 view;
+		uniform vec2 size;
+		uniform float scroll;
+		uniform float curvature;
+		varying vec2 uv;
+
+		vec3 pick(vec2 point) {
+			return texture2D(page, vec2(point.x, point.y + scroll) / size).rgb;
+		}
+
+		void main() {
+			vec2 p = (uv - 0.5) * view;
+			float r2 = 8.0 * dot(p, p) / dot(view, view);
+			vec2 point = p * (1.0 + curvature * r2) + 0.5 * view;
+			if (point.x < 0.0 || point.y < 0.0 || point.x > view.x || point.y > view.y) {
+				gl_FragColor = vec4(0.02, 0.02, 0.02, 1.0);
+				return;
+			}
+			vec3 center = pick(point);
+			// A faint color fringe and a soft phosphor glow.
+			vec3 color = vec3(
+				mix(center.r, pick(point + vec2(0.6, 0.0)).r, 0.35),
+				center.g,
+				mix(center.b, pick(point - vec2(0.6, 0.0)).b, 0.35)
+			);
+			vec3 glow = pick(point + vec2(1.5, 1.5)) + pick(point - vec2(1.5, 1.5))
+				+ pick(point + vec2(1.5, -1.5)) + pick(point + vec2(-1.5, 1.5));
+			gl_FragColor = vec4(color + glow * vec3(0.04, 0.045, 0.05), 1.0);
+		}
+	`;
+
+	const page = document.createElement("canvas");
+	const pageContext = page.getContext("2d", { alpha: false });
+	const ageCanvas = document.createElement("canvas");
+	const ageContext = ageCanvas.getContext("2d", { alpha: false });
+	const gl = tube?.getContext("webgl", { alpha: false, antialias: false, depth: false });
+	const background = "#0a0a0a";
+	let program: WebGLProgram | null = null;
+	let pageScale = 1;
+	let pageWidth = 1;
+	let pageHeight = 1;
+
+	function setUpGl() {
+		if (!gl) return false;
+		const vertex = gl.createShader(gl.VERTEX_SHADER);
+		const fragment = gl.createShader(gl.FRAGMENT_SHADER);
+		program = gl.createProgram();
+		if (!vertex || !fragment || !program) return false;
+		gl.shaderSource(vertex, vertexSource);
+		gl.shaderSource(fragment, fragmentSource);
+		gl.compileShader(vertex);
+		gl.compileShader(fragment);
+		gl.attachShader(program, vertex);
+		gl.attachShader(program, fragment);
+		gl.linkProgram(program);
+		if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+		gl.useProgram(program);
+
+		gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+		const position = gl.getAttribLocation(program, "position");
+		gl.enableVertexAttribArray(position);
+		gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+		gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+		return true;
+	}
+
+	function fontOf(style: CSSStyleDeclaration) {
+		return `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+	}
+
+	function isPainted(color: string) {
+		return color !== "transparent" && !/rgba\(.*,\s*0\)$/.test(color);
+	}
+
+	// Paint one element's background, border, and link underline.
+	function paintBox(context: CanvasRenderingContext2D, element: Element, left: number, top: number) {
+		const rects = element.getClientRects();
+		if (!rects.length) return;
+		const style = getComputedStyle(element);
+
+		if (isPainted(style.backgroundColor)) {
+			context.fillStyle = style.backgroundColor;
+			for (const rect of rects) context.fillRect(rect.left - left, rect.top - top, rect.width, rect.height);
+		}
+
+		if (parseFloat(style.borderTopWidth) > 0) {
+			const rect = rects[0];
+			context.strokeStyle = style.borderTopColor;
+			context.lineWidth = 1;
+			context.strokeRect(rect.left - left + 0.5, rect.top - top + 0.5, rect.width - 1, rect.height - 1);
+		}
+
+		const underline = style.boxShadow.match(/rgba?\([^)]*\)/);
+		if (underline && style.boxShadow.includes("inset")) {
+			context.fillStyle = underline[0];
+			for (const rect of rects) context.fillRect(rect.left - left, rect.bottom - top - 1, rect.width, 1);
+		}
+	}
+
+	// Collect the selected part of a text node, to paint as inverse video.
+	function selectedRects(node: Text, range: Range) {
+		const selection = document.getSelection();
+		if (!selection || selection.isCollapsed || !selection.rangeCount) return [];
+		const selected = selection.getRangeAt(0);
+		if (!selected.intersectsNode(node)) return [];
+		const start = node === selected.startContainer ? selected.startOffset : 0;
+		const end = node === selected.endContainer ? selected.endOffset : node.length;
+		if (end <= start) return [];
+		range.setStart(node, start);
+		range.setEnd(node, end);
+		return Array.from(range.getClientRects());
+	}
+
+	// Paint the text of one text node word by word, where the browser laid it out.
+	function paintText(context: CanvasRenderingContext2D, node: Text, range: Range, left: number, top: number) {
+		const parent = node.parentElement;
+		if (!parent || parent.id === "age") return;
+
+		// Selected text gets a muted highlight behind it.
+		const selected = selectedRects(node, range);
+		context.fillStyle = "rgba(200, 241, 105, 0.3)";
+		for (const rect of selected) {
+			context.fillRect(rect.left - left, rect.top - top, rect.width, rect.height);
+		}
+
+		const style = getComputedStyle(parent);
+		context.font = fontOf(style);
+		context.fillStyle = style.color;
+		const ascent = context.measureText("M").fontBoundingBoxAscent ?? parseFloat(style.fontSize) * 0.8;
+		const glyphs: [string, number, number][] = [];
+
+		for (const match of node.data.matchAll(/\S+/g)) {
+			const start = match.index ?? 0;
+			range.setStart(node, start);
+			range.setEnd(node, start + match[0].length);
+			const rects = range.getClientRects();
+			if (rects.length === 1) {
+				glyphs.push([match[0], rects[0].left - left, rects[0].top - top + ascent]);
+				continue;
+			}
+			// The browser broke this word across lines, such as after a hyphen.
+			for (let i = 0; i < match[0].length; i++) {
+				range.setStart(node, start + i);
+				range.setEnd(node, start + i + 1);
+				const rect = range.getBoundingClientRect();
+				if (rect.width) glyphs.push([match[0][i], rect.left - left, rect.top - top + ascent]);
+			}
+		}
+
+		for (const [text, x, y] of glyphs) context.fillText(text, x, y);
+
+		// Gray text would be hard to read on the highlight, so redraw its
+		// selected part brighter. Other colors, like the green keys, stay.
+		const [r, g, b] = style.color.match(/\d+/g)?.map(Number) ?? [];
+		if (selected.length && r === g && g === b && r > 64 && r < 204) {
+			context.save();
+			context.beginPath();
+			for (const rect of selected) context.rect(rect.left - left, rect.top - top, rect.width, rect.height);
+			context.clip();
+			context.fillStyle = "#e6e6e6";
+			for (const [text, x, y] of glyphs) context.fillText(text, x, y);
+			context.restore();
+		}
+	}
+
+	function paintPage() {
+		if (!gl || !screenElement || !pageContext) return;
+		const box = screenElement.getBoundingClientRect();
+		const maxSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
+		pageWidth = box.width;
+		pageHeight = box.height;
+		pageScale = Math.min(window.devicePixelRatio || 1, 2, maxSize / Math.max(pageWidth, pageHeight));
+		const width = Math.ceil(pageWidth * pageScale);
+		const height = Math.ceil(pageHeight * pageScale);
+		if (page.width !== width || page.height !== height) {
+			page.width = width;
+			page.height = height;
+		}
+
+		const context = pageContext;
+		context.setTransform(pageScale, 0, 0, pageScale, 0, 0);
+		context.fillStyle = background;
+		context.fillRect(0, 0, pageWidth, pageHeight);
+		context.textBaseline = "alphabetic";
+
+		const range = document.createRange();
+		const walker = document.createTreeWalker(screenElement, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+			if (node instanceof Text) paintText(context, node, range, box.left, box.top);
+			else if (node instanceof Element) paintBox(context, node, box.left, box.top);
+		}
+
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, page);
+		paintAge();
+	}
+
+	// The counter changes ten times a second, so update only its corner of the
+	// texture instead of repainting the page.
+	function paintAge() {
+		if (!gl || !screenElement || !ageContext || !ageElement?.textContent) return;
+		const box = screenElement.getBoundingClientRect();
+		const rect = ageElement.getBoundingClientRect();
+		const x = Math.floor((rect.left - box.left) * pageScale);
+		const y = Math.floor((rect.top - box.top) * pageScale);
+		const width = Math.ceil((rect.width + 4) * pageScale);
+		const height = Math.ceil(rect.height * pageScale);
+		if (!width || !height || x + width > page.width || y + height > page.height) return;
+		if (ageCanvas.width !== width || ageCanvas.height !== height) {
+			ageCanvas.width = width;
+			ageCanvas.height = height;
+		}
+
+		const style = getComputedStyle(ageElement);
+		const context = ageContext;
+		context.setTransform(pageScale, 0, 0, pageScale, 0, 0);
+		context.fillStyle = background;
+		context.fillRect(0, 0, width, height);
+		context.font = fontOf(style);
+		context.fillStyle = style.color;
+		context.textBaseline = "alphabetic";
+		const ascent = context.measureText("M").fontBoundingBoxAscent ?? parseFloat(style.fontSize) * 0.8;
+		const offsetX = (rect.left - box.left) - x / pageScale;
+		const offsetY = (rect.top - box.top) - y / pageScale;
+		context.fillText(ageElement.textContent, offsetX, offsetY + ascent);
+		gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, gl.RGB, gl.UNSIGNED_BYTE, ageCanvas);
+	}
+
+	function resizeTube() {
+		if (!gl || !tube || !crt) return;
+		const scale = Math.min(window.devicePixelRatio || 1, 2);
+		curvature = crt.clientWidth < 760 ? 0.03 : 0.045;
+		tube.width = Math.round(crt.clientWidth * scale);
+		tube.height = Math.round(crt.clientHeight * scale);
+		gl.viewport(0, 0, tube.width, tube.height);
+	}
+
+	function drawTube() {
+		if (!gl || !program || !crt) return;
+		gl.uniform2f(gl.getUniformLocation(program, "view"), crt.clientWidth, crt.clientHeight);
+		gl.uniform2f(gl.getUniformLocation(program, "size"), pageWidth, pageHeight);
+		gl.uniform1f(gl.getUniformLocation(program, "scroll"), crt.scrollTop);
+		gl.uniform1f(gl.getUniformLocation(program, "curvature"), curvature);
+		gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+	}
+
+	// Batch every change into at most one paint per frame.
+	const VIEW = 1;
+	const AGE = 2;
+	const PAGE = 4;
+	const SIZE = 8;
+	let pending = 0;
+	let frame = 0;
+	let live = false;
+
+	function schedule(work: number) {
+		if (!live) return;
+		pending |= work;
+		if (!frame) frame = requestAnimationFrame(render);
+	}
+
+	function render() {
+		frame = 0;
+		const work = pending;
+		pending = 0;
+		if (work & SIZE) resizeTube();
+		if (work & (SIZE | PAGE)) paintPage();
+		else if (work & AGE) paintAge();
+		drawTube();
+		crt?.classList.add("curved");
+		document.documentElement.classList.remove("crt-pending");
+	}
+
+	if (crt && tube && setUpGl()) {
+		live = true;
+		// Paint the first frame once the font has loaded, so it never shows the
+		// fallback font, but don't wait on a slow font for more than a second.
+		const fontTimeout = new Promise((resolve) => setTimeout(resolve, 1000));
+		Promise.race([document.fonts?.ready, fontTimeout]).then(() => schedule(SIZE));
+		document.fonts?.ready.then(() => schedule(PAGE));
+		crt.addEventListener("scroll", () => schedule(VIEW), { passive: true });
+		window.addEventListener("resize", () => schedule(SIZE));
+		window.addEventListener("crt:age", () => schedule(AGE));
+		window.addEventListener("crt:repaint", () => schedule(PAGE));
+		crt.addEventListener("focusin", () => schedule(PAGE));
+		crt.addEventListener("focusout", () => schedule(PAGE));
+		document.addEventListener("selectionchange", () => schedule(PAGE));
+		tube.addEventListener("webglcontextlost", () => {
+			live = false;
+			crt.classList.remove("curved");
+		});
+	} else {
+		document.documentElement.classList.remove("crt-pending");
+	}
+
+	// Mouse selection: the browser would start and extend the selection at the
+	// flat layout's positions, so do it at the positions drawn under the pointer.
+	// Touch keeps the browser's own long-press selection.
+	let selecting = false;
+	let dragged = false;
+	let downX = 0;
+	let downY = 0;
+
+	crt?.addEventListener("pointerdown", (event) => {
+		if (!crt.classList.contains("curved") || event.pointerType === "touch" || event.button !== 0) return;
+		const caret = caretAt(event);
+		const selection = document.getSelection();
+		event.preventDefault();
+		dragged = false;
+		downX = event.clientX;
+		downY = event.clientY;
+		if (!caret || !selection) return;
+		if (event.detail === 2 || event.detail === 3) return; // Handled on dblclick and click.
+		if (event.shiftKey && selection.rangeCount) selection.extend(caret.node, caret.offset);
+		else selection.collapse(caret.node, caret.offset);
+		selecting = true;
+		crt.setPointerCapture(event.pointerId);
+	});
+
+	crt?.addEventListener("pointermove", (event) => {
+		if (!selecting) return;
+		if (Math.abs(event.clientX - downX) + Math.abs(event.clientY - downY) > 3) dragged = true;
+		const caret = caretAt(event);
+		if (caret) document.getSelection()?.extend(caret.node, caret.offset);
+	});
+
+	crt?.addEventListener("pointerup", () => {
+		selecting = false;
+	});
+
+	// Double-click selects a word, triple-click the whole line or paragraph.
+	crt?.addEventListener("dblclick", (event) => {
+		const caret = caretAt(event);
+		const selection = document.getSelection();
+		if (!caret || !selection || !(caret.node instanceof Text)) return;
+		const text = caret.node.data;
+		let start = caret.offset;
+		let end = caret.offset;
+		while (start > 0 && /\S/.test(text[start - 1])) start--;
+		while (end < text.length && /\S/.test(text[end])) end++;
+		selection.setBaseAndExtent(caret.node, start, caret.node, end);
+		dragged = true;
+	});
+
+	crt?.addEventListener("click", (event) => {
+		if (event.detail !== 3) return;
+		const caret = caretAt(event);
+		const block = caret?.node.parentElement?.closest("p, li, h1");
+		if (block) document.getSelection()?.selectAllChildren(block);
+		dragged = true;
+	});
+
+	let hovered: HTMLAnchorElement | null = null;
+	crt?.addEventListener("pointermove", (event) => {
+		const link = linkAt(event);
+		if (link === hovered) return;
+		hovered?.classList.remove("hover");
+		link?.classList.add("hover");
+		crt.classList.toggle("pointing", Boolean(link));
+		hovered = link;
+		schedule(PAGE);
+	}, { passive: true });
+
+	crt?.addEventListener("pointerleave", () => {
+		hovered?.classList.remove("hover");
+		crt.classList.remove("pointing");
+		hovered = null;
+		schedule(PAGE);
+	});
+
+	function openLink(event: MouseEvent) {
+		if (event.detail === 0) return; // Keyboard activation hits the focused link.
+		if (dragged || event.detail > 1) {
+			// The pointer selected text instead of clicking.
+			event.preventDefault();
+			return;
+		}
+		const link = linkAt(event);
+		const native = (event.target as Element).closest("a");
+		if (link === native) return;
+		event.preventDefault();
+		event.stopPropagation();
+		if (!link) return;
+		if (event.button === 1 || event.metaKey || event.ctrlKey) {
+			window.open(link.href, "_blank", "noopener");
+		} else {
+			window.location.href = link.href;
+		}
+	}
+
+	crt?.addEventListener("click", openLink, true);
+	crt?.addEventListener("auxclick", openLink, true);
+
+	function focusPane(pane: HTMLElement) {
+		const first = pane.querySelector<HTMLElement>("a");
+		(first ?? pane).focus();
+	}
+
+	window.addEventListener("keydown", (event) => {
+		if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+		const pane = document.querySelector<HTMLElement>(`[data-pane="${event.key}"]`);
+		if (pane) {
+			event.preventDefault();
+			focusPane(pane);
+			return;
+		}
+
+		const step = { j: 1, ArrowDown: 1, k: -1, ArrowUp: -1 }[event.key];
+		if (!step) return;
+
+		const links = Array.from(document.querySelectorAll<HTMLElement>(".panes a"));
+		const index = links.indexOf(document.activeElement as HTMLElement);
+		const next = links[Math.min(Math.max(index + step, 0), links.length - 1)];
+		if (next) {
+			event.preventDefault();
+			next.focus();
+		}
+	});
+</script>
+
+<style is:global>
+	.crt-pending .screen {
+		opacity: 0;
 	}
 
 	body {
-		background-color: #000;
-		color: #fff;
-		font-family: var(--font-mono);
-		font-size: var(--font-size);
-		height: 100vh;
 		margin: 0;
-		padding: 1rem 1.5rem;
+		background: #050505;
+		color: #ddd;
+		font-family: var(--font-mono), ui-monospace, monospace;
+		font-size: 0.8125rem;
+		line-height: 1.6;
+	}
+</style>
+
+<style>
+	/* The CRT is a fixed, viewport-sized screen that scrolls inside. Once the
+	   tube canvas draws it curved, the HTML stays for input but turns invisible. */
+	.crt {
+		position: fixed;
+		inset: 0;
+		overflow-y: auto;
+		scrollbar-width: none;
+		background: #0a0a0a;
+	}
+
+	.crt::-webkit-scrollbar {
+		display: none;
+	}
+
+	.crt.curved .screen {
+		opacity: 0;
+	}
+
+	.tube {
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		visibility: hidden;
+		opacity: 0;
+		transition: opacity 0.35s ease-out;
+	}
+
+	/* The screen fades in once, like a CRT warming up. */
+	.crt.curved + .tube {
+		visibility: visible;
+		opacity: 1;
+	}
+
+	/* Pointer hits are remapped through the curve, so the cursor follows the
+	   link that's drawn under it, not the one in the flat layout. */
+	.crt.curved a {
+		cursor: inherit;
+	}
+
+	.crt.pointing {
+		cursor: pointer;
+	}
+
+	.screen {
+		box-sizing: border-box;
+		min-height: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		padding: 2.25rem 3rem;
+		text-shadow:
+			0 0 2px rgba(220, 235, 255, 0.3),
+			-0.5px 0 rgba(255, 70, 70, 0.14),
+			0.5px 0 rgba(70, 150, 255, 0.14);
+	}
+
+	/* The glass sits above the curved screen: darker rounded edges, scanlines,
+	   a faint reflection, and a slow roll bar. It animates only opacity and
+	   transform, so the browser composites it without repainting anything. */
+	.glass {
+		position: fixed;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+		border-radius: 2.5rem / 2rem;
+		box-shadow:
+			0 0 0 2rem #050505,
+			inset 0 0 4rem 1.5rem rgba(0, 0, 0, 0.7);
+		background: radial-gradient(ellipse at 30% 15%, rgba(255, 255, 255, 0.035), transparent 45%);
+	}
+
+	.scanlines {
+		position: absolute;
+		inset: 0;
+		background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+		animation: flicker 4s steps(1) infinite;
+	}
+
+	.roll {
+		position: absolute;
+		inset: 0 0 auto;
+		height: 30vh;
+		background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.025), transparent);
+		transform: translateY(-30vh);
+		animation: roll 9s linear infinite;
+	}
+
+	@keyframes roll {
+		to {
+			transform: translateY(100vh);
+		}
+	}
+
+	@keyframes flicker {
+		0%, 100% { opacity: 1; }
+		31% { opacity: 0.94; }
+		32% { opacity: 1; }
+		74% { opacity: 0.97; }
+		75% { opacity: 1; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tube {
+			transition: none;
+		}
+
+		.scanlines,
+		.roll {
+			animation: none;
+		}
+
+		.roll {
+			display: none;
+		}
+	}
+
+	.bar {
+		display: flex;
+		gap: 2ch;
+	}
+
+	.bar #age,
+	#now-watching {
+		margin-left: auto;
+	}
+
+	.panes {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		align-items: start;
+		gap: 1rem;
+	}
+
+	.col {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.pane {
 		position: relative;
+		padding: 1rem 1.25rem 0.75rem;
+		border: 1px solid #333;
+		outline: none;
+	}
+
+	.pane:focus-within,
+	.pane:focus {
+		border-color: #c8f169;
+	}
+
+	.pane:focus-within h2,
+	.pane:focus h2 {
+		color: #c8f169;
+	}
+
+	h2 {
+		position: absolute;
+		top: -0.85em;
+		left: 1ch;
+		margin: 0;
+		padding: 0 1ch;
+		background: #0a0a0a;
+		font-size: inherit;
+		font-weight: 400;
+		color: #999;
 	}
 
 	h1 {
-		font-size: var(--font-size);
+		font-size: inherit;
+		font-weight: 600;
+		color: #fff;
 		margin: 0;
+	}
+
+	p {
+		margin: 0;
+		text-wrap: pretty;
+	}
+
+	.key {
+		color: #c8f169;
+	}
+
+	.dim {
+		color: #777;
+	}
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.rows li {
+		display: flex;
+		gap: 2ch;
+		padding: 0.125rem 0;
+	}
+
+	.side .rows li > :first-child {
+		flex: 0 0 17ch;
+	}
+
+	.history .rows li > :nth-child(2) {
+		margin-right: auto;
+	}
+
+	.inline {
+		display: flex;
+		gap: 3ch;
 	}
 
 	a {
 		color: #fff;
 		text-decoration: none;
-		position: relative;
-		display: inline-block;
-		padding: 0;
-		overflow: hidden;
-		transition: color 0.25s ease;
+		box-shadow: inset 0 -1px 0 #555;
+		outline: none;
+	}
 
-		&::before {
-			content: "";
-			position: absolute;
-			top: 0;
-			left: -100%;
-			width: 100%;
-			height: 100%;
-			background-color: #fff;
-			transition: left 0.25s ease;
-			z-index: -1;
+	a.hover,
+	a:focus-visible {
+		background: #c8f169;
+		color: #000;
+		box-shadow: none;
+	}
+
+	.keys {
+		margin-top: auto;
+		color: #777;
+	}
+
+	@media (max-width: 760px) {
+		.screen {
+			padding: 1.75rem 1.5rem;
 		}
 
-		&:hover {
-			color: #000;
-
-			&::before {
-				left: 0;
-			}
+		.glass {
+			border-radius: 1.5rem / 1.25rem;
 		}
-	}
 
-	.container {
-		display: flex;
-		flex-direction: column;
-		align-items: stretch;
-		justify-content: space-between;
-		height: 100%;
-		gap: 1rem;
-	}
-
-	.header {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		justify-content: space-between;
-		position: relative;
-	}
-
-	.who,
-	.where {
-		width: 50%;
-
-		@media screen and (min-width: 768px) {
-			width: auto;
-		}
-	}
-
-	.who {
-		display: flex;
-		flex-direction: column;
-
-		@media screen and (min-width: 768px) {
-			align-items: center;
-			flex-direction: row;
-		}
-	}
-
-	.what {
-		@media screen and (min-width: 768px) {
-			&:before {
-				content: "—";
-				margin: 0 0.5rem;
-			}
-		}
-	}
-
-	.neat-unicode-characters {
-		display: none;
-
-		@media screen and (min-width: 768px) {
-			display: block;
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			transform: translate(-50%, -50%);
-		}
-	}
-
-	.where ul {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		justify-content: space-between;
-		list-style: none;
-		padding: 0;
-		margin: 0;
-
-		li {
+		.panes {
 			display: flex;
-			align-items: center;
-			gap: 0.5rem;
+			flex-direction: column;
+			gap: 1.5rem;
 		}
 
-		@media screen and (min-width: 768px) {
-			align-items: center;
-			flex-direction: row;
-			gap: 0.5rem;
-
-			li:after {
-				content: "—";
-			}
-
-			li:last-child:after {
-				content: "";
-				margin-left: 0;
-			}
+		.col {
+			display: contents;
 		}
-	}
 
-	.content {
-		position: relative;
-		height: 100%;
-
-		h2 {
-			position: relative;
-			z-index: 2;
+		.links {
+			order: 1;
 		}
-	}
 
-	.footer {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem;
-		text-align: center;
-		text-wrap: balance;
+		.side .rows li {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0;
+			padding-bottom: 0.5rem;
+		}
 
-		@media screen and (min-width: 768px) {
-			flex-direction: row;
+		.side .rows li > :first-child {
+			flex: none;
+		}
+
+		.history .rows li {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			gap: 0 2ch;
+			padding-bottom: 0.375rem;
+		}
+
+		.history .rows li > :nth-child(2) {
+			justify-self: start;
+		}
+
+		.history .rows li > :nth-child(3) {
+			grid-column: 2;
+		}
+
+		.hint {
+			display: none;
 		}
 	}
 </style>
