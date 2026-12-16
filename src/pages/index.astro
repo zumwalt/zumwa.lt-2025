@@ -57,14 +57,25 @@ const roles: Role[] = [
 		<div class="screen">
 			<header class="bar">
 				<h1>Casey Zumwalt</h1>
-				<span id="age" class="dim"></span>
 			</header>
 
 			<main class="panes">
 				<div class="col">
 					<section class="pane about" data-pane="1" tabindex="-1">
 						<h2><span class="key">1</span> whoami</h2>
-						<p>I design and build software in Laurel, Mississippi.</p>
+						<p>
+							I've been making websites since the mid-'90s, when I built a Nirvana fan page
+							in Notepad on an old Compaq Presario. Since then I've
+							designed and built at agencies, spent most of a decade at Swiftype and Elastic
+							moving from product design to product management to running web engineering,
+							and now I'm back to building things from scratch.
+						</p>
+						<p>
+							I'm <span id="age"></span> years old and live in the piney woods of Laurel,
+							Mississippi, with my wife Laura, who makes pottery at
+							<a href="https://elloclay.com">Ello Clay</a>, our two-year-old daughter, and
+							our dogs, Gus Gus and Pete.
+						</p>
 					</section>
 
 					<section class="pane now" data-pane="2" tabindex="-1">
@@ -792,7 +803,6 @@ const roles: Role[] = [
 		gap: 2ch;
 	}
 
-	.bar #age,
 	#now-watching {
 		margin-left: auto;
 	}
@@ -849,6 +859,10 @@ const roles: Role[] = [
 	p {
 		margin: 0;
 		text-wrap: pretty;
+	}
+
+	p + p {
+		margin-top: 0.75rem;
 	}
 
 	.key {
